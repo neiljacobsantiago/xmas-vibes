@@ -1,0 +1,401 @@
+/* --- Global Settings --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    /* Joyful Red Gradient */
+    background: radial-gradient(circle at center, #ff5e62, #990000);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    font-family: 'Fredoka', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.bg-vignette {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 20px, transparent 20px, transparent 40px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* --- Header --- */
+.header-ui {
+    position: absolute;
+    top: 5%;
+    text-align: center;
+    z-index: 10;
+}
+
+h1 {
+    font-family: 'Rubik Bubbles', cursive;
+    font-size: 3.5rem;
+    text-shadow: 0 4px 0px rgba(0,0,0,0.2);
+    letter-spacing: 2px;
+}
+
+#instruction {
+    font-size: 1.1rem;
+    background: rgba(255,255,255,0.2);
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin-top: 10px;
+    display: inline-block;
+    backdrop-filter: blur(4px);
+}
+
+/* --- Footer (Credits) --- */
+footer {
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    /* Darker shadow for readability against snow */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    pointer-events: none;
+}
+
+footer strong {
+    color: #fbbf24;
+    font-weight: 600;
+}
+
+footer .hint {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+/* --- The Scene --- */
+.scene {
+    position: relative;
+    width: 100%;
+    height: 65vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 5;
+}
+
+/* --- THE LUSH TREE --- */
+.tree-wrapper {
+    position: relative;
+    transform: scale(0);
+    transform-origin: bottom center;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+    margin-bottom: 50px;
+    width: 300px;
+    height: 400px;
+}
+
+.tree-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #4ade80, #16a34a);
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.tree-layer.bottom {
+    width: 240px;
+    height: 180px;
+    bottom: 40px;
+    z-index: 2;
+}
+
+.tree-layer.middle {
+    width: 180px;
+    height: 140px;
+    bottom: 120px;
+    z-index: 3;
+    background: linear-gradient(180deg, #86efac, #22c55e);
+}
+
+.tree-layer.top {
+    width: 120px;
+    height: 100px;
+    bottom: 200px;
+    z-index: 4;
+    background: linear-gradient(180deg, #bbf7d0, #4ade80);
+}
+
+.trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 60px;
+    background: #5d4037;
+    border-radius: 8px;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3.5rem;
+    z-index: 20;
+    filter: drop-shadow(0 0 10px gold);
+    animation: bounceStar 2s infinite ease-in-out;
+}
+
+/* --- Ornaments --- */
+.ornament {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    z-index: 5;
+    box-shadow: inset -2px -2px 5px rgba(0,0,0,0.3);
+    transform: translate(-50%, -50%);
+}
+
+.ornament.red { background: #ef4444; }
+.ornament.gold { background: #fbbf24; }
+.ornament.blue { background: #3b82f6; }
+
+/* --- Ground --- */
+.ground {
+    position: absolute;
+    bottom: -60px;
+    width: 150vw;
+    height: 150px;
+    background: white;
+    border-radius: 50% 50% 0 0;
+    z-index: 1;
+}
+
+.ground-click-zone {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 30%;
+    z-index: 50;
+    cursor: pointer;
+}
+
+/* --- Presents --- */
+.presents-row {
+    position: absolute;
+    bottom: 30px;
+    display: flex;
+    gap: 15px;
+    z-index: 20;
+    transition: opacity 0.5s;
+}
+
+.presents-row.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gift {
+    width: 55px;
+    height: 55px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+    border-radius: 5px;
+}
+
+.gift:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.gift-red { background: #ef4444; }
+.gift-gold { background: #fbbf24; }
+.gift-green { background: #10b981; }
+
+.bow {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 10px;
+    height: 100%;
+    background: rgba(255,255,255,0.8);
+    transform: translateX(-50%);
+}
+
+.bow::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -22px;
+    width: 55px;
+    height: 10px;
+    background: rgba(255,255,255,0.8);
+    transform: translateY(-50%);
+}
+
+/* --- Music Player (FIXED READABILITY) --- */
+.music-player {
+    position: fixed;
+    bottom: 60px; /* Positioned above footer */
+    right: 20px;
+    /* Dark background to contrast with white text */
+    background: rgba(20, 20, 20, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 10px 15px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 100;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.disk-icon {
+    width: 35px;
+    height: 35px;
+    background: #222;
+    border-radius: 50%;
+    position: relative;
+    border: 2px solid #fff;
+}
+
+.disk-icon.spin {
+    animation: spin 4s linear infinite;
+}
+
+.disk-icon.paused {
+    animation-play-state: paused;
+}
+
+.song-info {
+    font-size: 0.8rem;
+    width: 100px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: white; /* Explicitly white */
+}
+
+.buttons button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin: 0 2px;
+}
+
+/* --- Modal --- */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.modal-backdrop.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-content {
+    background: white;
+    color: #333;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 85%;
+    width: 350px;
+    transform: scale(0.8) rotate(-2deg);
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    border: 4px solid #ff5e62;
+}
+
+.modal-backdrop.active .modal-content {
+    transform: scale(1) rotate(0deg);
+}
+
+.modal-content h2 {
+    color: #ff5e62;
+    margin-bottom: 10px;
+    font-family: 'Rubik Bubbles';
+}
+
+.modal-content p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.modal-content button {
+    background: #ff5e62;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* --- Animations --- */
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes bounceStar {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.2); }
+}
+
+/* --- Confetti Explosion Effect (NEW) --- */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: 50%;
+    left: 50%;
+    z-index: 9999;
+    pointer-events: none;
+    animation: confetti-burst 2.5s ease-out forwards;
+    border-radius: 2px;
+}
+
+@keyframes confetti-burst {
+    0% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(0.5) rotate(var(--rot));
+        opacity: 0;
+    }
+}
